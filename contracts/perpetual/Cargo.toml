@@ -1,0 +1,22 @@
+[package]
+name = "polaris-perpetual"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+soroban-sdk = { workspace = true }
+pyth-lazer-stellar-sdk = { workspace = true }
+polaris-ctf-math = { path = "../ctf-math" }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+polaris-test-utils = { path = "../test-utils" }
+# Random-sequence solvency harness, see `src/proptest.rs`.
+proptest = "1"
+
+[features]
+testutils = ["soroban-sdk/testutils"]

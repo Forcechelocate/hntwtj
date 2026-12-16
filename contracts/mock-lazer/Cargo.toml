@@ -1,0 +1,17 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "polaris-mock-lazer"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+# Tests only: the real parser, to pin the documented payload layout to it.
+pyth-lazer-stellar-sdk = { workspace = true }

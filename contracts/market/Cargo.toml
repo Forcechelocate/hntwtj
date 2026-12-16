@@ -1,0 +1,28 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "polaris-market"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+soroban-sdk = { workspace = true }
+pyth-lazer-stellar-sdk = { workspace = true }
+# rlib-only, no #[contract] in it — safe as a normal (non-dev) dependency,
+# unlike a real Cargo dependency on a sibling *contract* crate would be.
+# See polaris-ctf-math/Cargo.toml's doc comment.
+polaris-ctf-math = { path = "../ctf-math" }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+polaris-test-utils = { path = "../test-utils" }
+# Random trade-sequence harness for the solvency invariant — see
+# `src/proptest.rs`. Pinned to a major version so CI's case count and
+# shrinking behaviour stay reproducible.
+proptest = "1"
+
+[features]
+testutils = ["soroban-sdk/testutils"]

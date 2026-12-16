@@ -1,0 +1,21 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "polaris-smart-wallet"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+soroban-sdk = { workspace = true }
+serde = { version = "1", default-features = false, features = ["derive"] }
+serde-json-core = { version = "0.6", default-features = false }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+# Test-only: lets `test.rs` generate fresh WebAuthn assertions (and edge-case
+# vectors) instead of relying on hardcoded bytes produced off-repo. Never
+# linked into the release wasm — dev-dependencies are not built for `cdylib`.
+p256 = { version = "0.13", default-features = false, features = ["ecdsa"] }
